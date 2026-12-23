@@ -1,0 +1,145 @@
+<div class="profile_card">
+  <div class="profile_container">
+    <span class="profile-icon">👤</span>
+    <h3>Profile</h3>
+  </div>
+  <div class="notification">
+    <button class="btn-icon">
+      <i class="hgi hgi-stroke hgi-rounded hgi-notification-02"></i>
+    </button>
+  </div>
+</div>
+
+<div class="container" *ngIf="data() as profile">
+  <div class="card header-card">
+    <div class="header-left">
+      <div class="avatar">{{ getInitials(profile) }}</div>
+      <div class="header-info">
+        <h1>{{ getUser(profile)?.firstName || profile.firstName }} {{ getUser(profile)?.lastName || profile.lastName }}</h1>
+        <p class="subtitle">
+          {{ getUser(profile)?.role?.roleName || profile.roleName }}
+          <ng-container *ngIf="isTeacherType(profile)"> . {{ profile.subject || profile.courseName }}</ng-container>
+        </p>
+      </div>
+    </div>
+    <span class="status-badge" [ngClass]="(getUser(profile)?.isDeleted || profile.isDeleted) ? 'inactive' : 'active'">
+      {{ (getUser(profile)?.isDeleted || profile.isDeleted) ? 'Inactive' : 'Active' }}
+    </span>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">Personal information</h2>
+    <div class="info-grid">
+      <div class="info-group">
+        <label>First Name</label>
+        <p>{{ getUser(profile)?.firstName || profile.firstName || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Last Name</label>
+        <p>{{ getUser(profile)?.lastName || profile.lastName || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>First Name (Arabic)</label>
+        <p class="arabic">{{ getUser(profile)?.firstNameInArabic || profile.firstNameInArabic || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Last Name (Arabic)</label>
+        <p class="arabic">{{ getUser(profile)?.lastNameInArabic || profile.lastNameInArabic || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>National ID</label>
+        <p>{{ getUser(profile)?.nationalNumber || profile.nationalNumber || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Email</label>
+        <p>
+          <a [href]="'mailto:' + (getUser(profile)?.email || profile.email)" class="link">
+            {{ getUser(profile)?.email || profile.email || '-' }}
+          </a>
+        </p>
+      </div>
+      <div class="info-group">
+        <label>Gender</label>
+        <p>{{ (getUser(profile)?.gender || profile.gender) === 'M' ? 'Male' : 'Female' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Date of Birth</label>
+        <p>{{ formatBirthDate(getUser(profile)?.birthDate || profile.birthDate) }}</p>
+      </div>
+      <div class="info-group">
+        <label>Nationality</label>
+        <p>{{ getUser(profile)?.nationality || profile.nationality || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Religion</label>
+        <p>{{ getUser(profile)?.religion || profile.religion || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Address</label>
+        <p>{{ getUser(profile)?.address || profile.address || '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="!isTeacherType(profile)">
+    <h2 class="section-title">Job information</h2>
+    <div class="info-grid">
+      <div class="info-group">
+        <label>Role</label>
+        <p>{{ getUser(profile)?.role?.roleName || profile.roleName || '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="isTeacherType(profile)">
+    <h2 class="section-title">Job information</h2>
+    <div class="info-grid">
+      <div class="info-group">
+        <label>Role</label>
+        <p>{{ getUser(profile)?.role?.roleName || profile.roleName || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Education</label>
+        <p>{{ profile.teacher?.education || profile.education || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Years of experience</label>
+        <p>{{ profile.teacher?.numberOfYearsOfExperience ?? profile.numberOfYearsOfExperience ?? '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Experience history</label>
+        <p>{{ profile.teacher?.employmentHistory || profile.employmentHistory || '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="isTeacherType(profile)">
+    <h2 class="section-title">Teacher information</h2>
+    <div class="info-grid">
+      <div class="info-group">
+        <label>Subject taught</label>
+        <p>{{ profile.subject || profile.courseName || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Subject Type</label>
+        <p>{{ profile.subjectType || profile.courseType || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Subject description</label>
+        <p>{{ profile.subjectDescription || profile.description || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Grade</label>
+        <p>{{ profile.gradeName || profile.grade?.name || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Term</label>
+        <p>{{ profile.termName || profile.term?.term || '-' }}</p>
+      </div>
+      <div class="info-group">
+        <label>Materials</label>
+        <p>{{ profile.materials || '-' }}</p>
+      </div>
+    </div>
+  </div>
+</div>

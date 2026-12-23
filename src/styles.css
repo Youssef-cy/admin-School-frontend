@@ -1,0 +1,89 @@
+
+
+@import "tailwindcss";
+
+:root {
+    /* Main Colors */
+    --color-primary-dark: #620000;
+    --color-secondary-dark: #05172F;
+    --color-bg-main: #EEEEEE;
+    --color-top-banner:#E9E3E6;
+    --color-table-header:#E9E3E6;
+
+    /* Text */
+    --color-text-main: #333333;
+    --color-text-muted: #777777;
+
+    /* Status */
+    --color-status-active-bg: #A2E4BA;
+    --color-status-active-text: #1D8844;
+
+    --color-status-inactive-bg: #FCDAD7;
+    --color-status-inactive-text: #620000;
+
+    --color-status-leave-bg: #FFF59D;
+    --color-status-leave-text: #DA5F12;
+
+    /* Misc */
+    --color-info-banner-bg: #87A7C8;
+    --color-info-banner-text: #355C84;
+
+     --primry: #620000;
+  --bg: #EEEEEE;
+  --nav-bg: #E9E3E6;
+  --buttons: #05172F;
+  --white: white;
+  --text: black;
+  --border: rgba(255,255,255,.35);
+}
+
+body {
+  overflow: hidden;
+  zoom: 0.9;
+}
+
+/* Custom MatDialog Panel for Class Form */
+.custom-class-dialog .mat-mdc-dialog-container .mdc-dialog__surface,
+.custom-class-dialog .mat-dialog-container {
+  border-radius: 16px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--white, #ffffff) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ngx-sonner Toast Overrides */
+[ngx-sonner-toaster] {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+[ngx-sonner-toast] {
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+[ngx-sonner-toast][data-type='success'] {
+  background-color: #f0fdf4 !important;
+  border: 1px solid #bbf7d0 !important;
+  color: #166534 !important;
+}
+
+[ngx-sonner-toast][data-type='error'] {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  color: #991b1b !important;
+}
+
+[ngx-sonner-toast][data-type='warning'] {
+  background-color: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  color: #92400e !important;
+}
+
+[ngx-sonner-toast][data-type='info'] {
+  background-color: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+  color: #1e40af !important;
+}

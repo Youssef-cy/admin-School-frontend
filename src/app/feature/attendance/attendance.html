@@ -1,0 +1,118 @@
+<div class="attendance-container">
+  <div class="title-section">
+    <div>
+      <p class="text-maroon fw-bold small mb-1 d-flex align-items-center gap-2 sub-title">
+        <span class="eyebrow-bar"></span> {{ 'ADMIN NTG' }}
+      </p>
+      <h1 class="main-title">
+        {{ 'Attendance Viewer' }}
+      </h1>
+      <p class="description">{{ 'View daily student attendance records' }}</p>
+    </div>
+
+    <div class="stats-badges">
+      <span class="badge present">{{ 'Present:' }} {{ presentCount() }}</span>
+      <span class="badge absent">{{ 'Absent:' }} {{ absentCount() }}</span>
+      <span class="badge permission">{{ 'Permission:' }} {{ permissionCount() }}</span>
+    </div>
+  </div>
+
+  <div class="date-picker">
+    <mat-form-field appearance="fill">
+      <mat-label>Select Date</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [(ngModel)]="selectedDate"
+        (dateChange)="onDateChange()"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div class="class-tabs-container">
+    <div class="tabs">
+      <button
+        *ngFor="let cls of allClasses()"
+        [class.active]="cls.id === selectedClass()?.id"
+        (click)="onClassChange(cls)"
+        class="tab-btn"
+      >
+        {{ cls.name }}
+      </button>
+    </div>
+    <div class="student-count">
+      <span class="material-icons">groups</span>
+      {{ grid()?.studentCount ?? 0 }} {{ 'students' }}
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-section">
+    <span class="legend-title">{{ 'LEGEND:' }}</span>
+    <span class="legend-item"
+      ><span class="dot p-dot">{{ 'P' }}</span> {{ 'Present' }}</span
+    >
+    <span class="legend-item"
+      ><span class="dot a-dot">{{ 'A' }}</span> {{ 'Absent' }}</span
+    >
+    <span class="legend-item"
+      ><span class="dot ex-dot">{{ 'Ex' }}</span> {{ 'Permission' }}</span
+    >
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="loading()" class="loading-state">
+    <span class="material-icons spinning">sync</span> {{ 'Loading...' }}
+  </div>
+
+  <!-- No sessions for this day -->
+  <div *ngIf="!loading() && sessions().length === 0 && selectedClass()" class="empty-state">
+    <span class="material-icons">event_busy</span>
+    {{ 'No sessions scheduled for this class on this day.' }}
+  </div>
+
+  <!-- Grid table -->
+  <div class="table-responsive" *ngIf="!loading() && sessions().length > 0">
+    <table class="attendance-table">
+      <thead>
+        <tr>
+          <th>{{ 'STUDENT NAME' }}</th>
+          <th>{{ 'CLASS' }}</th>
+          <th *ngFor="let s of sessions()">{{ 'PERIOD' }} {{ s.periodNumber }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows()">
+          <td>
+            <div class="student-info">
+              <div class="avatar">{{ row.initials }}</div>
+              <span class="name">
+                {{ row.fullName.split(' ')[0] }} {{ row.fullName.split(' ')[1] }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <span class="class-label">{{ row.className }}</span>
+          </td>
+          <td *ngFor="let sess of row.sessions">
+            <div class="status-container">
+              <span *ngIf="sess.status === 'P'" class="dot p-dot">{{ 'P' }}</span>
+              <span *ngIf="sess.status === 'A'" class="dot a-dot">{{ 'A' }}</span>
+              <span *ngIf="sess.status === 'E'" class="dot ex-dot">{{ 'Ex' }}</span>
+              <span *ngIf="!sess.status" class="empty-status">-</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="footer-section">
+    <span class="footer-date">{{ 'Date:' }} {{ currentDate }}</span>
+    <button class="save-btn" (click)="onExportClick()" [disabled]="!grid()">
+      <span class="material-icons">download</span>
+      {{ 'Export as Excel' }}
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,88 @@
+<div class="materials-page">
+
+  <!-- Top Banner -->
+  <app-top-banner></app-top-banner>
+  <!-- Search (خارج الـ @for عشان يفضل ظاهر) -->
+  <div class="search-container">
+    <div class="search-box">
+      <i class="hgi hgi-search-01"></i>
+      <input
+        type="text"
+        placeholder="Search files..."
+        (input)="onSearch($any($event.target).value)">
+    </div>
+  </div>
+
+  <!-- Grades -->
+  @for (group of groupedMaterials(); track group) {
+
+    <div class="grade-card">
+
+      <div class="grade-header">
+        <h3>{{ group.gradeName }}</h3>
+      </div>
+
+      <table class="materials-table">
+
+        <thead>
+          <tr>
+            <th>File Link</th>
+            <th>Teacher</th>
+            <th>Course</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @if (group.materials.length > 0) {
+
+            @for (item of group.materials; track item.courseId) {
+
+              <tr>
+                <td class="material-cell">
+                  @if (item.materials && item.materials !== 'null' && item.materials !== '') {
+                   <a href="{{ item.materials }}" target="_blank"> <span class="material-text">{{ item.materials }}</span></a>
+                  } @else {
+                    <div class="not-found-container">
+                      <span class="not-found-text">Material not found</span>
+                      <button class="update-btn" (click)="updateMaterialContent(item)"><i class="hgi hgi-stroke hgi-rounded hgi-upload-02"></i> Update</button>
+                    </div>
+                  }
+                </td>
+                <td>{{ item.teacherName }}</td>
+                <td>{{ item.courseName }}</td>
+                <td>{{ item.materialType }}</td>
+              </tr>
+
+            }
+
+          } @else {
+
+            <tr>
+              <td colspan="4" class="no-data">
+                No materials found.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+  @if (groupedMaterials().length === 0) {
+
+    <div class="grade-card">
+      <div class="no-data">
+        No materials found.
+      </div>
+    </div>
+
+  }
+
+</div>

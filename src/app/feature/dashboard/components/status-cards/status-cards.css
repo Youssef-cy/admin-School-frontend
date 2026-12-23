@@ -1,0 +1,96 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    border-left: 4px solid var(--color-primary-dark, #0f2747);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+[dir="rtl"] .stat-card {
+    border-left: none;
+    border-right: 4px solid var(--color-primary-dark, #0f2747);
+}
+
+.stat-card.total-students {
+    border-left-color: #2563eb;
+}
+[dir="rtl"] .stat-card.total-students {
+    border-right-color: #2563eb;
+}
+.stat-card.total-students .card-icon {
+    color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.stat-card.present-students {
+    border-left-color: #10b981;
+}
+[dir="rtl"] .stat-card.present-students {
+    border-right-color: #10b981;
+}
+.stat-card.present-students .card-icon {
+    color: #10b981;
+    background-color: #ecfdf5;
+}
+
+.stat-card.absent-students {
+    border-left-color: #ef4444;
+}
+[dir="rtl"] .stat-card.absent-students {
+    border-right-color: #ef4444;
+}
+.stat-card.absent-students .card-icon {
+    color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-title {
+    color: var(--color-text-muted, #64748b);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-icon {
+    font-size: 22px;
+    padding: 8px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-card h2 {
+    margin: 12px 0 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-main, #1e293b);
+}
+

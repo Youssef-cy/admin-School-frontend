@@ -1,0 +1,326 @@
+<div class="reports-page">
+  <header class="head">
+    <h2>Reports Dashboard</h2>
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <div class="tab-selector">
+        <button [class.active]="selectedTab === 'standard'" (click)="selectedTab = 'standard'">
+          <i class="hgi hgi-stroke hgi-rounded hgi-document-text"></i> Standard Reports
+        </button>
+        <button [class.active]="selectedTab === 'custom'" (click)="selectedTab = 'custom'">
+          <i class="hgi hgi-stroke hgi-rounded hgi-filter"></i> Custom Report Builder
+        </button>
+      </div>
+     
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- ================= TYPE 1: STANDARD REPORTS ================= -->
+    <div *ngIf="selectedTab === 'standard'" class="standard-reports-tab">
+      <div class="filter-card">
+        <div class="filter-group">
+          <div class="input-group">
+            <label>Report Type</label>
+            <select [(ngModel)]="selectedType" (change)="filterReports()">
+              <option value="">All Types</option>
+              @for (type of reportTypes(); track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Creation Date</label>
+            <input type="date" [(ngModel)]="selectedDate" (change)="filterReports()" />
+          </div>
+
+          <div class="button-group">
+            <button class="btn-filter" (click)="filterReports()">
+              <i class="hgi hgi-stroke hgi-rounded hgi-filter"></i> Apply Filters
+            </button>
+            <button class="btn-clear" (click)="resetFilter()">
+              <i class="hgi hgi-stroke hgi-rounded hgi-cancel-01"></i> Clear Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-bar">
+          <div class="card-title">Available System Reports</div>
+          <button class="btn-add-report" (click)="openAddReportModal()">
+            <i class="hgi hgi-stroke hgi-rounded hgi-add-01"></i> Add Report
+          </button>
+        </div>
+        <table class="reports-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Created By</th>
+              <th>Role</th>
+              <th>Report Type</th>
+              <th>Description</th>
+              <th>Download Link</th>
+              <th>Creation Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (report of data(); track report.id) {
+              <tr>
+                <td>{{ report.id }}</td>
+                <td>
+                  <span class="badge-user">{{ report.firstName }}</span>
+                </td>
+                <td>{{ report.role }}</td>
+                <td>
+                  <span class="badge-type">{{ report.type }}</span>
+                </td>
+                <td>{{ report.content }}</td>
+                <td>
+                  <a [href]="report.fileLink" target="_blank" class="download-link">
+                    <i class="hgi hgi-stroke hgi-rounded hgi-download-02"></i> View File
+                  </a>
+                </td>
+                <td>{{ report.creationDate }}</td>
+              </tr>
+            }
+            <tr *ngIf="data().length === 0">
+              <td colspan="7" class="text-center no-data">No standard reports found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= TYPE 2: CUSTOM REPORT BUILDER ================= -->
+    <div *ngIf="selectedTab === 'custom'" class="custom-reports-tab">
+      <div class="custom-builder-container">
+        <!-- Configuration Side Panel -->
+        <div class="config-panel">
+          <div class="builder-card">
+            <div class="builder-card-header">
+              <h3>1. Choose Dataset</h3>
+            </div>
+            <div class="builder-card-body">
+              <div class="dataset-selector">
+                <label>
+                  <input
+                    type="radio"
+                    name="dataset"
+                    value="student"
+                    [(ngModel)]="customReportType"
+                    (change)="onReportTypeChange()"
+                  />
+                  <span>Student Information</span>
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="dataset"
+                    value="teacher"
+                    [(ngModel)]="customReportType"
+                    (change)="onReportTypeChange()"
+                  />
+                  <span>Teacher & Courses</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-card-header">
+              <h3>2. Select Columns</h3>
+            </div>
+            <div class="builder-card-body fields-list">
+              <div *ngIf="customReportType === 'student'">
+                <div *ngFor="let cat of studentFields" class="field-category">
+                  <h4>{{ cat.category }}</h4>
+                  <div class="fields-grid">
+                    <label *ngFor="let field of cat.fields" class="checkbox-label">
+                      <input type="checkbox" [(ngModel)]="field.selected" />
+                      <span>{{ field.label }}</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="customReportType === 'teacher'">
+                <div *ngFor="let cat of teacherFields" class="field-category">
+                  <h4>{{ cat.category }}</h4>
+                  <div class="fields-grid">
+                    <label *ngFor="let field of cat.fields" class="checkbox-label">
+                      <input type="checkbox" [(ngModel)]="field.selected" />
+                      <span>{{ field.label }}</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters and Output Panel -->
+        <div class="output-panel">
+          <!-- Filters & Sorting Card -->
+          <div class="builder-card">
+            <div class="builder-card-header">
+              <h3>3. Filters & Sorting</h3>
+            </div>
+            <div class="builder-card-body filters-grid">
+              <!-- Student specific filters -->
+              <ng-container *ngIf="customReportType === 'student'">
+                <div class="input-group">
+                  <label>Grade</label>
+                  <select [(ngModel)]="customFilters.gradeId">
+                    <option value="">All Grades</option>
+                    <option *ngFor="let g of grades" [value]="g.id">{{ g.grade }}</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Class</label>
+                  <select [(ngModel)]="customFilters.classId">
+                    <option value="">All Classes</option>
+                    <option *ngFor="let c of classes" [value]="c.id">
+                      {{ c.className || c.name }}
+                    </option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Specific Student</label>
+                  <select [(ngModel)]="customFilters.studentId">
+                    <option value="">All Students</option>
+                    <option *ngFor="let s of students" [value]="s.studentId || s.student_id">
+                      {{ s.firstName || s.user?.firstName + ' ' + s.user?.lastName }}
+                    </option>
+                  </select>
+                </div>
+              </ng-container>
+
+              <!-- Teacher specific filters -->
+              <ng-container *ngIf="customReportType === 'teacher'">
+                <div class="input-group">
+                  <label>Specific Teacher</label>
+                  <select [(ngModel)]="customFilters.teacherId">
+                    <option value="">All Teachers</option>
+                    <option *ngFor="let t of teachers" [value]="t.id">
+                      {{ t.firstName || t.user?.firstName + ' ' + t.user?.lastName }}
+                    </option>
+                  </select>
+                </div>
+              </ng-container>
+
+              <!-- Common filters -->
+              <div class="input-group">
+                <label>Status</label>
+                <select [(ngModel)]="customFilters.status">
+                  <option value="">All Users</option>
+                  <option value="active">Active Only</option>
+                  <option value="inactive">Inactive Only</option>
+                </select>
+              </div>
+
+              <!-- Top/Low limit filters -->
+              <ng-container *ngIf="customReportType === 'student'">
+                <div class="input-group">
+                  <label>Top Students Limit</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="customFilters.topStudents"
+                    placeholder="e.g. 5"
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Low Students Limit</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="customFilters.lowStudents"
+                    placeholder="e.g. 5"
+                  />
+                </div>
+              </ng-container>
+
+              <!-- Sorting -->
+              <div class="input-group">
+                <label>Sort By</label>
+                <select [(ngModel)]="customSortBy">
+                  <option *ngFor="let col of getSelectedFieldKeys()" [value]="col">
+                    {{ getFieldLabel(col) }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Sort Direction</label>
+                <select [(ngModel)]="customSortDirection">
+                  <option value="ASC">Ascending</option>
+                  <option value="DESC">Descending</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-bar">
+            <button class="btn-generate-custom" (click)="generatePreview()">
+              <i class="hgi hgi-stroke hgi-rounded hgi-refresh"></i> Generate Preview
+            </button>
+            <div class="export-dropdown-container">
+              <button class="btn-export-custom excel" (click)="exportReport('excel')">
+                <i class="hgi hgi-stroke hgi-rounded hgi-download-02"></i> Excel
+              </button>
+              <button class="btn-export-custom word" (click)="exportReport('word')">
+                <i class="hgi hgi-stroke hgi-rounded hgi-download-02"></i> Word
+              </button>
+              <button class="btn-export-custom pdf" (click)="exportReport('pdf')">
+                <i class="hgi hgi-stroke hgi-rounded hgi-download-02"></i> PDF
+              </button>
+              <button class="btn-export-custom csv" (click)="exportReport('csv')">
+                <i class="hgi hgi-stroke hgi-rounded hgi-download-02"></i> CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Table -->
+          <div class="builder-card preview-card">
+            <div class="builder-card-header">
+              <h3>Report Preview</h3>
+            </div>
+            <div class="builder-card-body table-responsive">
+              <table class="reports-table preview-table" *ngIf="previewData.length > 0">
+                <thead>
+                  <tr>
+                    <th *ngFor="let col of previewHeaders">
+                      {{ getFieldLabel(col) }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of previewData">
+                    <td *ngFor="let col of previewHeaders">
+                      <ng-container *ngIf="col === 'examGrades'; else defaultCell">
+                        <div class="table-assignments-wrapper" style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 380px;">
+                          @for (m of row.examMarks; track m.examName) {
+                            <span class="assignment-badge" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: #FAF5F5; border: 1px solid #F0E2E2; border-radius: 4px; font-size: 11px; white-space: nowrap;">
+                              <strong style="color: #8B1E1E;">{{ m.subject }}:</strong> {{ m.mark }}/{{ m.maxMark }}
+                            </span>
+                          }
+                        </div>
+                      </ng-container>
+                      <ng-template #defaultCell>
+                        {{ row[col] !== null ? row[col] : '—' }}
+                      </ng-template>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="no-preview" *ngIf="previewData.length === 0">
+                <p>Click "Generate Preview" to review your custom report data before exporting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

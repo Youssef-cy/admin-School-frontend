@@ -1,0 +1,7 @@
+:host {
+  display: block;
+  flex: 1;
+  height: 110vh;
+  overflow-y: auto;
+  background-color: var(--bg);
+}

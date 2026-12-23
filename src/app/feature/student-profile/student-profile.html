@@ -1,0 +1,142 @@
+<div class="page-wrapper" *ngIf="data() as student">
+  <div class="profile-card">
+
+    <div class="profile-header">
+      <div class="avatar-wrapper">
+        <img src="" alt="Student Avatar" class="avatar-image">
+        <button class="camera-badge">
+          <i class="fa-solid fa-camera"></i>
+        </button>
+      </div>
+      <h2 class="student-name">{{ student.firstName }} {{ student.lastName }}</h2>
+      <span class="status-tag">{{ student.gradeName || '-' }}</span>
+    </div>
+
+    <div class="profile-info-list">
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-solid fa-school icon-style"></i>
+          <span>Grade</span>
+        </div>
+        <div class="info-value">{{ student.gradeName || '-' }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-solid fa-chalkboard-user icon-style"></i>
+          <span>Class</span>
+        </div>
+        <div class="info-value">{{ student.className || '-' }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-regular fa-id-card icon-style"></i>
+          <span>National ID</span>
+        </div>
+        <div class="info-value">{{ student.nationalId || '-' }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-solid fa-id-badge icon-style"></i>
+          <span>Student ID</span>
+        </div>
+        <div class="info-value">{{ student.studentId || '-' }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-regular fa-envelope icon-style"></i>
+          <span>Email</span>
+        </div>
+        <div class="info-value">{{ student.email || '-' }}</div>
+      </div>
+
+     
+
+      <div class="info-row">
+        <div class="info-label">
+          <i class="fa-regular fa-calendar-check icon-style"></i>
+          <span>Date of Birth</span>
+        </div>
+        <div class="info-value">{{ student.birthday | date: 'd/M/yyyy' }}</div>
+      </div>
+
+    </div>
+
+    <!-- Premium Dashboard grids for Marks & Attendance -->
+    <div class="profile-details-grid">
+      <!-- Exam Marks Card -->
+      <div class="details-card">
+        <h3>
+          <i class="fa-solid fa-graduation-cap icon-title"></i>
+          Exam Grades
+        </h3>
+        <div class="table-responsive">
+          <table class="premium-table">
+            <thead>
+              <tr>
+                <th>Exam Name</th>
+                <th>Subject</th>
+                <th>Mark</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (exam of student.examMarks; track exam.examName) {
+                <tr>
+                  <td>{{ exam.examName }}</td>
+                  <td>{{ exam.subject }}</td>
+                  <td class="mark-cell"><strong>{{ exam.mark }}</strong> / {{ exam.maxMark }}</td>
+                  <td>
+                    <span class="mark-status" [class.passed]="exam.mark >= 50" [class.failed]="exam.mark < 50">
+                      {{ exam.mark >= 50 ? 'Passed' : 'Failed' }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attendance History Card -->
+      <div class="details-card">
+        <h3>
+          <i class="fa-regular fa-calendar-check icon-title"></i>
+          Attendance Rate ({{ student.attendanceRate }}%)
+        </h3>
+        
+        <div class="attendance-progress-bar">
+          <div class="progress-fill" [style.width.%]="student.attendanceRate" [class.low]="student.attendanceRate < 85"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="premium-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (att of student.attendanceHistory; track att.date) {
+                <tr>
+                  <td>{{ att.date }}</td>
+                  <td>
+                    <span class="att-status" [class.present]="att.status === 'Present'" [class.absent]="att.status === 'Absent'" [class.excused]="att.status === 'Excused'">
+                      {{ att.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

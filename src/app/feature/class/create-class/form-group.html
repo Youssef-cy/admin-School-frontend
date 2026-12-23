@@ -1,0 +1,108 @@
+<div class="class-modal-card">
+  <!-- MODAL HEADER -->
+  <div class="modal-header">
+    <div class="header-left">
+      <div class="header-icon-box">
+        <i class="hgi hgi-stroke hgi-rounded" [class.hgi-school-01]="!isEditMode" [class.hgi-edit-02]="isEditMode"></i>
+      </div>
+      <div class="header-text">
+        <h2 class="modal-title">{{ isEditMode ? 'Edit Class' : 'Add New Class' }}</h2>
+        <p class="modal-subtitle">
+          {{ isEditMode ? 'Update section details, assigned grade, and student capacity.' : 'Enter details to register a new class section.' }}
+        </p>
+      </div>
+    </div>
+    <button type="button" class="close-btn" (click)="onCancel()" aria-label="Close modal">
+      <i class="hgi hgi-stroke hgi-rounded hgi-cancel-01"></i>
+    </button>
+  </div>
+
+  <!-- MODAL FORM -->
+  <form [formGroup]="classForm" (ngSubmit)="onSubmit()" class="modal-form">
+    <div class="modal-body">
+
+      <!-- Class Name Field -->
+      <div class="form-field">
+        <label for="className" class="field-label">
+          Class Name <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <i class="hgi hgi-stroke hgi-rounded hgi-school-01 input-icon"></i>
+          <input
+            id="className"
+            type="text"
+            formControlName="className"
+            placeholder="e.g. Class 10-A"
+            class="form-control"
+            [class.input-error]="f['className'].invalid && f['className'].touched"
+          />
+        </div>
+        <div class="error-msg" *ngIf="f['className'].invalid && f['className'].touched">
+          <i class="hgi hgi-stroke hgi-rounded hgi-alert-circle"></i>
+          <span>Class name is required.</span>
+        </div>
+      </div>
+
+      <!-- Grade Field -->
+      <div class="form-field">
+        <label for="grade" class="field-label">
+          Grade Level <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <i class="hgi hgi-stroke hgi-rounded hgi-book-open-01 input-icon"></i>
+          <select
+            id="grade"
+            formControlName="grade"
+            class="form-control select-control"
+            [class.input-error]="f['grade'].invalid && f['grade'].touched"
+          >
+            <option value="" disabled selected>Select Grade</option>
+            <option *ngFor="let g of grades" [value]="g.id">{{ g.grade }}</option>
+          </select>
+        </div>
+        <div class="error-msg" *ngIf="f['grade'].invalid && f['grade'].touched">
+          <i class="hgi hgi-stroke hgi-rounded hgi-alert-circle"></i>
+          <span>Grade level is required.</span>
+        </div>
+      </div>
+
+      <!-- Capacity Field -->
+      <div class="form-field">
+        <label for="capacity" class="field-label">
+          Student Capacity <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <i class="hgi hgi-stroke hgi-rounded hgi-user-group input-icon"></i>
+          <input
+            id="capacity"
+            type="number"
+            min="1"
+            max="300"
+            formControlName="capacity"
+            placeholder="e.g. 30"
+            class="form-control"
+            [class.input-error]="f['capacity'].invalid && f['capacity'].touched"
+          />
+        </div>
+        <div class="error-msg" *ngIf="f['capacity'].invalid && f['capacity'].touched">
+          <i class="hgi hgi-stroke hgi-rounded hgi-alert-circle"></i>
+          <span *ngIf="f['capacity'].errors?.['required']">Capacity is required.</span>
+          <span *ngIf="f['capacity'].errors?.['min']">Capacity must be greater than 0.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL FOOTER -->
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        <i class="hgi hgi-stroke hgi-rounded hgi-cancel-01"></i> Cancel
+      </button>
+      <button type="submit" class="btn-save">
+        <i class="hgi hgi-stroke hgi-rounded" [class.hgi-add-01]="!isEditMode" [class.hgi-tick-02]="isEditMode"></i>
+        {{ isEditMode ? 'Update Class' : 'Create Class' }}
+      </button>
+    </div>
+  </form>
+</div>
+

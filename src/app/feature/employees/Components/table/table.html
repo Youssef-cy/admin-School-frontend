@@ -1,0 +1,143 @@
+<div class="table-card">
+
+  @if (loading()) {
+    <div class="loading-row">
+      <span>Loading...</span>
+    </div>
+  }
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        @if (mode === 'teachers') {
+          <th>Subject</th>
+        }
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (emp of paginatedData(); track emp.id) {
+        <tr>
+          <td>
+            <div class="name-cell">
+              <app-user-avatar [name]="emp.firstName + ' ' + emp.lastName"></app-user-avatar>
+              <span class="user-name">{{ emp.firstName }} {{ emp.lastName }}</span>
+            </div>
+          </td>
+          <td>{{ emp.email }}</td>
+          @if (mode === 'teachers') {
+            <td>
+              @if (emp.assignments && emp.assignments.length > 0) {
+                <div class="assignments-cell-container">
+                  @if (emp.assignments.length === 1) {
+                    <span class="assignment-badge">
+                      <span class="term-label">{{ emp.assignments[0].term }}</span>
+                      <span class="subject-label">{{ emp.assignments[0].subject }}</span>
+                    </span>
+                  } @else {
+                    <div class="assignments-dropdown-trigger" (click)="toggleDropdown(emp.id, $event)">
+                      <span class="assignment-badge preview">
+                        <span class="term-label">{{ emp.assignments[0].term }}</span>
+                        <span class="subject-label">{{ emp.assignments[0].subject }}</span>
+                      </span>
+                      <button class="more-assignments-btn" [class.active]="activeDropdownId() === emp.id">
+                        +{{ emp.assignments.length - 1 }} more
+                        <span class="chevron-icon" [class.expanded]="activeDropdownId() === emp.id"></span>
+                      </button>
+                    </div>
+
+                    @if (activeDropdownId() === emp.id) {
+                      <div class="assignments-dropdown-menu" (click)="$event.stopPropagation()">
+                        <div class="dropdown-header">
+                          Assignments ({{ emp.assignments.length }})
+                        </div>
+                        <div class="dropdown-items">
+                          @for (ass of emp.assignments; track $index) {
+                            <div class="dropdown-assignment-item">
+                              <span class="term-label">{{ ass.term }}</span>
+                              <span class="subject-label">{{ ass.subject }}</span>
+                              <span class="grade-label">{{ ass.grade }}</span>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+              } @else {
+                <span class="assignment-badge empty">
+                  <span class="subject-label">{{ emp.subject || '—' }}</span>
+                </span>
+              } 
+            </td>
+          }
+          <td>
+            @if (mode === 'teachers' && emp.totalCount > 1) {
+              <span class="status-badge" [class.active]="emp.activeCount > 0" [class.inactive]="emp.activeCount === 0">
+                Active ({{ emp.activeCount }}/{{ emp.totalCount }})
+              </span>
+            } @else {
+              <span class="status-badge" [class.active]="!emp.isDeleted" [class.inactive]="emp.isDeleted">
+                {{ emp.isDeleted ? 'Deactivated' : 'Active' }}
+              </span>
+            }
+          </td>
+          <td>
+            <div class="buttons">
+              <button class="btn-view" (click)="openEditDialog(emp.id)">
+                <i class="hgi hgi-stroke hgi-edit-02"></i> Edit
+              </button>
+              <div class="space"></div>
+              <button class="btn-view" (click)="navigateToView(emp.id)">
+                <i class="hgi hgi-stroke hgi-eye"></i> View
+              </button>
+              <div class="space"></div>
+              <button
+                [class]="emp.isDeleted ? 'activate' : 'deactivate'"
+                (click)="changeStatus(emp.id)"
+              >
+                {{ emp.isDeleted ? 'Activate' : 'Deactivate' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="mode === 'teachers' ? 5 : 4" class="empty-row">
+            No {{ mode === 'teachers' ? 'teachers' : 'workers' }} found.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  @if (filteredData().length > pageSize) {
+    <div class="pagination-container">
+      <div class="pagination-info">
+        {{ pageRangeText() }}
+      </div>
+      <div class="pagination-buttons">
+        <button class="pag-btn" [disabled]="currentPage() === 1" (click)="currentPage.set(currentPage() - 1)">
+          &lt; Previous
+        </button>
+        @for (page of pageNumbers(); track page) {
+          <button
+            class="pag-btn page-num"
+            [class.active]="currentPage() === page"
+            (click)="currentPage.set(page)"
+          >
+            {{ page }}
+          </button>
+        }
+        <button class="pag-btn" [disabled]="currentPage() === totalPages()" (click)="currentPage.set(currentPage() + 1)">
+          Next &gt;
+        </button>
+      </div>
+    </div>
+  }
+</div>

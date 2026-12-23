@@ -1,0 +1,194 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    z-index: 999;
+}
+
+
+.create-exam {
+    width: 1200px;
+    max-width: 96%;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
+  font-family: "Segoe UI", sans-serif;
+}
+
+header {
+    background: var(--color-top-banner);
+    border-left: 8px solid var(--color-primary-dark);
+    padding: 18px 30px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 34px;
+    color: var(--color-text-main);
+    font-weight: 700;
+}
+
+header p {
+    margin-top: 5px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+.modal-body {
+    padding: 28px 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-main);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 14px;
+    background: white;
+    font-size: 14px;
+    color: var(--color-text-main);
+    outline: none;
+    transition: .25s;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    height: 90px;
+    padding: 14px;
+    resize: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #b4b4b4;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(98, 0, 0, .08);
+}
+
+
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 30px;
+    border-top: 1px solid #ececec;
+    background: #fafafa;
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.error-msg {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+    font-weight: 500;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+    border: 1px solid #dc3545;
+}
+
+input.ng-invalid.ng-touched:focus,
+select.ng-invalid.ng-touched:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220,53,69,.15);
+}
+
+
+.btn {
+    border: 1px solid #8A0000;
+    color: #8A0000;
+    background: white;
+}
+
+.btn{
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn:hover{
+    opacity: .9;
+}
+
+.btn h3{
+
+    padding: 10px 15px;
+
+}
+
+/* Save Button Styling */
+.save-btn {
+    background: linear-gradient(135deg, var(--color-primary-dark, #8A0000), #a80000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(138, 0, 0, 0.2);
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(138, 0, 0, 0.3);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}

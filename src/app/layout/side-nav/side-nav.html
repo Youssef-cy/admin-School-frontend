@@ -1,0 +1,93 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.png" alt="Logo" />
+  </div>
+
+  <!-- Menu -->
+  <div class="menu">
+    <div class="menu-group">
+      <h4>Overview</h4>
+
+      <a routerLink="" routerLinkActive="selected" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-dashboard-square-01"></i>
+        Dashboard
+      </a>
+    </div>
+
+    <div class="menu-group">
+      <h4>People</h4>
+
+      <a routerLink="Employees" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-briefcase-01"></i>
+        Employees
+      </a>
+
+      <a routerLink="Students" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-student"></i>
+        Students
+      </a>
+
+      <a routerLink="TOP" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-award-01"></i>
+        Top Students
+      </a>
+    </div>
+
+    <div class="menu-group">
+      <h4>Scheduling</h4>
+
+      <a routerLink="Exam_schedule" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-time-schedule"></i>
+        Exam Schedule
+      </a>
+
+      <a routerLink="Timetable" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-calendar-02"></i>
+        Timetable
+      </a>
+    </div>
+
+    <div class="menu-group">
+      <h4>System</h4>
+
+      <a routerLink="Reports" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-analytics-01"></i>
+        Reports
+      </a>
+
+      <a routerLink="Audi" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-security-check"></i>
+        Audi
+      </a>
+    </div>
+
+    <div class="menu-group">
+      <h4>Resources</h4>
+
+      <a routerLink="Materials" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-book-open-01"></i>
+        Materials
+      </a>
+    </div>
+    <div class="menu-group">
+      <h4>Academy</h4>
+
+      <a routerLink="Class" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-school"></i>
+        Class
+      </a>
+      <a routerLink="Attendance" routerLinkActive="selected" class="menu-item">
+        <i class="hgi hgi-stroke hgi-rounded hgi-checkmark-circle-02"></i>
+        Attendance
+      </a>
+    </div>
+    <div class="menu-group">
+      <h4>Account</h4>
+      <a (click)="logout()" class="menu-item" style="cursor: pointer">
+        <i class="hgi hgi-stroke hgi-rounded hgi-logout-01"></i>
+        Logout
+      </a>
+    </div>
+  </div>
+</aside>

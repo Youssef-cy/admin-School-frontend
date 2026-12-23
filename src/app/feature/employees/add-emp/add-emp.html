@@ -1,0 +1,408 @@
+<div class="modal-overlay">
+  <div class="add-employee-modal">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <!-- HEADER -->
+      <div class="modal-header">
+        <h2>{{ isEditMode ? 'Edit' : 'Add' }} {{ isTeacherMode ? 'Teacher' : 'Worker' }}</h2>
+        <p>{{ isEditMode ? 'Updates the record.' : 'Creates a new ' + (isTeacherMode ? 'teacher' : 'worker') + ' account.' }}</p>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+        <!-- ================= Personal Information ================= -->
+        <h3>Personal Information</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input
+              type="text"
+              formControlName="firstName"
+              [class.invalid]="form.get('firstName')?.invalid && form.get('firstName')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('firstName')?.invalid && form.get('firstName')?.touched"
+            >
+              <span *ngIf="form.get('firstName')?.errors?.['required']"
+                >First name is required.</span
+              >
+              <span *ngIf="form.get('firstName')?.errors?.['minlength']"
+                >First name must be at least 2 characters.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input
+              type="text"
+              formControlName="lastName"
+              [class.invalid]="form.get('lastName')?.invalid && form.get('lastName')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('lastName')?.invalid && form.get('lastName')?.touched"
+            >
+              <span *ngIf="form.get('lastName')?.errors?.['required']">Last name is required.</span>
+              <span *ngIf="form.get('lastName')?.errors?.['minlength']"
+                >Last name must be at least 2 characters.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>First Name (Arabic) *</label>
+            <input
+              type="text"
+              formControlName="firstNameAnArabic"
+              [class.invalid]="
+                form.get('firstNameAnArabic')?.invalid && form.get('firstNameAnArabic')?.touched
+              "
+            />
+            <small
+              class="error-msg"
+              *ngIf="
+                form.get('firstNameAnArabic')?.invalid && form.get('firstNameAnArabic')?.touched
+              "
+            >
+              <span *ngIf="form.get('firstNameAnArabic')?.errors?.['required']"
+                >This field is required.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name (Arabic) *</label>
+            <input
+              type="text"
+              formControlName="lastNameAnArabic"
+              [class.invalid]="
+                form.get('lastNameAnArabic')?.invalid && form.get('lastNameAnArabic')?.touched
+              "
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('lastNameAnArabic')?.invalid && form.get('lastNameAnArabic')?.touched"
+            >
+              <span *ngIf="form.get('lastNameAnArabic')?.errors?.['required']"
+                >This field is required.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>National ID *</label>
+            <input
+              type="text"
+              formControlName="nationalId"
+              maxlength="14"
+              inputmode="numeric"
+              (keypress)="onlyNumbers($event)"
+              [class.invalid]="form.get('nationalId')?.invalid && form.get('nationalId')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('nationalId')?.invalid && form.get('nationalId')?.touched"
+            >
+              <span *ngIf="form.get('nationalId')?.errors?.['required']"
+                >National ID is required.</span
+              >
+              <span *ngIf="form.get('nationalId')?.errors?.['pattern']"
+                >National ID must be exactly 14 digits.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Email *</label>
+            <input
+              type="email"
+              formControlName="email"
+              [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+            >
+              <span *ngIf="form.get('email')?.errors?.['required']">Email is required.</span>
+              <span *ngIf="form.get('email')?.errors?.['email']">Enter a valid email address.</span>
+            </small>
+          </div>
+
+          <div
+            class="form-group"
+            style="
+              grid-column: span 2;
+              background-color: #f8f9fa;
+              padding: 10px;
+              border-radius: 4px;
+              border-left: 4px solid #007bff;
+            "
+          >
+            <p style="margin: 0; font-size: 0.9em; color: #555">
+              <i
+                >A secure password will be automatically generated and sent to the employee's email
+                address.</i
+              >
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Gender *</label>
+            <select
+              formControlName="gender"
+              [class.invalid]="form.get('gender')?.invalid && form.get('gender')?.touched"
+            >
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+            </select>
+            <small
+              class="error-msg"
+              *ngIf="form.get('gender')?.invalid && form.get('gender')?.touched"
+            >
+              <span *ngIf="form.get('gender')?.errors?.['required']">Gender is required.</span>
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Birth Date *</label>
+            <input
+              type="date"
+              formControlName="birthDate"
+              [class.invalid]="form.get('birthDate')?.invalid && form.get('birthDate')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('birthDate')?.invalid && form.get('birthDate')?.touched"
+            >
+              <span *ngIf="form.get('birthDate')?.errors?.['required']"
+                >Birth date is required.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Nationality *</label>
+            <input
+              type="text"
+              formControlName="nationality"
+              [class.invalid]="form.get('nationality')?.invalid && form.get('nationality')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('nationality')?.invalid && form.get('nationality')?.touched"
+            >
+              <span *ngIf="form.get('nationality')?.errors?.['required']"
+                >Nationality is required.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Religion</label>
+
+            <select formControlName="religion">
+              <option value="" disabled>Select Religion</option>
+              <option value="Muslim">Muslim</option>
+              <option value="Christian">Christian</option>
+            </select>
+            <small
+              class="error-msg"
+              *ngIf="form.get('religion')?.invalid && form.get('religion')?.touched"
+            >
+              <span *ngIf="form.get('religion')?.errors?.['required']">Religion is required.</span>
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Address *</label>
+            <input
+              type="text"
+              formControlName="address"
+              [class.invalid]="form.get('address')?.invalid && form.get('address')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('address')?.invalid && form.get('address')?.touched"
+            >
+              <span *ngIf="form.get('address')?.errors?.['required']">Address is required.</span>
+              <span *ngIf="form.get('address')?.errors?.['minlength']"
+                >Address must be at least 3 characters.</span
+              >
+            </small>
+          </div>
+        </div>
+
+        <!-- ================= Job Information ================= -->
+        <h3>Job Information</h3>
+
+        <div class="form-grid">
+         
+
+          <div class="form-group">
+            <label>Education *</label>
+            <input
+              type="text"
+              formControlName="education"
+              [class.invalid]="form.get('education')?.invalid && form.get('education')?.touched"
+            />
+            <small
+              class="error-msg"
+              *ngIf="form.get('education')?.invalid && form.get('education')?.touched"
+            >
+              <span *ngIf="form.get('education')?.errors?.['required']"
+                >Education is required.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Years of Experience *</label>
+            <input
+              type="number"
+              formControlName="numberYearsOfExperience"
+              [class.invalid]="
+                form.get('numberYearsOfExperience')?.invalid &&
+                form.get('numberYearsOfExperience')?.touched
+              "
+            />
+            <small
+              class="error-msg"
+              *ngIf="
+                form.get('numberYearsOfExperience')?.invalid &&
+                form.get('numberYearsOfExperience')?.touched
+              "
+            >
+              <span *ngIf="form.get('numberYearsOfExperience')?.errors?.['required']"
+                >This field is required.</span
+              >
+              <span *ngIf="form.get('numberYearsOfExperience')?.errors?.['min']"
+                >Years of experience cannot be negative.</span
+              >
+              <span *ngIf="form.get('numberYearsOfExperience')?.errors?.['max']"
+                >Years of experience seems too high.</span
+              >
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Experience History</label>
+            <input type="text" formControlName="employeeHistory" />
+          </div>
+        </div>
+
+        <!-- ================= Teacher Information ================= -->
+        <ng-container *ngIf="isTeacherMode">
+          <h3>Teacher Information</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Subject *</label>
+              <input
+                type="text"
+                formControlName="subject"
+                [class.invalid]="form.get('subject')?.invalid && form.get('subject')?.touched"
+              />
+              <small
+                class="error-msg"
+                *ngIf="form.get('subject')?.invalid && form.get('subject')?.touched"
+              >
+                <span *ngIf="form.get('subject')?.errors?.['required']">Subject is required.</span>
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Subject Type *</label>
+              <input
+                type="text"
+                formControlName="subjectType"
+                [class.invalid]="
+                  form.get('subjectType')?.invalid && form.get('subjectType')?.touched
+                "
+              />
+              <small
+                class="error-msg"
+                *ngIf="form.get('subjectType')?.invalid && form.get('subjectType')?.touched"
+              >
+                <span *ngIf="form.get('subjectType')?.errors?.['required']"
+                  >Subject type is required.</span
+                >
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Subject Description</label>
+              <input type="text" formControlName="subjectDescription" />
+            </div>
+
+            <div class="form-group">
+              <label>Material Link *</label>
+              <input
+                type="text"
+                formControlName="materialLink"
+                [class.invalid]="
+                  form.get('materialLink')?.invalid && form.get('materialLink')?.touched
+                "
+              />
+              <small
+                class="error-msg"
+                *ngIf="form.get('materialLink')?.invalid && form.get('materialLink')?.touched"
+              >
+                <span *ngIf="form.get('materialLink')?.errors?.['required']"
+                  >Material link is required.</span
+                >
+              </small>
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Grade Name *</label>
+              <div class="grade-chips-container">
+                @for (g of uniqueGrades(); track g.grade) {
+                  <label class="grade-chip" [class.selected]="isGradeSelected(g.grade)">
+                    <input
+                      type="checkbox"
+                      [checked]="isGradeSelected(g.grade)"
+                      (change)="toggleGradeSelection(g.grade)"
+                      class="hidden-checkbox"
+                    />
+                    <span class="chip-content">
+                      <span class="checkbox-indicator"></span>
+                      <span class="chip-label">{{ g.grade }}</span>
+                    </span>
+                  </label>
+                }
+              </div>
+
+              <small
+                class="error-msg"
+                *ngIf="form.get('gradeId')?.invalid && form.get('gradeId')?.touched"
+              >
+                <span *ngIf="form.get('gradeId')?.errors?.['required']"> Grade is required. </span>
+              </small>
+            </div>
+
+            <!-- Term ID removed as requested -->
+          </div>
+        </ng-container>
+
+        <!-- ================= Account Settings ================= -->
+        <h3>Account Settings</h3>
+
+        <label>
+          <input type="checkbox" formControlName="isDeleted" />
+          Remove Account
+        </label>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <app-cancel-btn type="button" (click)="cancel()"> </app-cancel-btn>
+
+        <div class="save">
+          <app-add-btn [label]="isEditMode ? 'Update' : 'Add'" (click)="submit()"></app-add-btn>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

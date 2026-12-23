@@ -1,0 +1,25 @@
+<div class="stats-grid">
+  <div class="stat-card total-students">
+    <div class="card-header">
+      <span class="stat-title">{{ 'Total Students' | translate }}</span>
+      <i class="hgi hgi-stroke hgi-user-group card-icon"></i>
+    </div>
+    <h2>{{ totalStudentsCount() }}</h2>
+  </div>
+
+  <div class="stat-card present-students">
+    <div class="card-header">
+      <span class="stat-title">{{ 'Present Students' | translate }}</span>
+      <i class="hgi hgi-stroke hgi-checkmark-circle-02 card-icon"></i>
+    </div>
+    <h2>{{ presentStudentsCount() }}</h2>
+  </div>
+
+  <div class="stat-card absent-students">
+    <div class="card-header">
+      <span class="stat-title">{{ 'Absent Students' | translate }}</span>
+      <i class="hgi hgi-stroke hgi-user-remove-01 card-icon"></i>
+    </div>
+    <h2>{{ absentStudentsCount() }}</h2>
+  </div>
+</div>

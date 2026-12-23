@@ -1,0 +1,209 @@
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.card-title {
+    background: var(--color-table-header);
+    border-left: 4px solid var(--color-primary-dark);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.card-title span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.chart {
+    height: 340px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.fill {
+    width: 100%;
+    max-width: 48px;
+    background: var(--color-info-banner-bg);
+    border-radius: 6px 6px 0 0;
+    transition: .3s;
+}
+
+.fill:hover {
+    opacity: .8;
+}
+
+.bar label {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--color-text-main);
+}
+
+
+
+.h3 { height: 80px; }
+
+.h4 { height: 110px; }
+
+.h5 { height: 150px; }
+
+.h6 { height: 190px; }
+
+.h7 { height: 220px; }
+
+.h8 { height: 260px; }
+
+.h10 { height: 130px; }
+
+.exam-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.exam-table thead {
+    background: #FCF8F8;
+}
+
+.exam-table th {
+    text-align: left;
+    padding: 14px 18px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exam-table td {
+    padding: 14px 18px;
+    border-top: 1px solid #EFEFEF;
+    color: var(--color-text-main);
+    font-size: 14px;
+}
+
+.exam-table tbody tr:nth-child(even) {
+    background: #FCF8F8;
+}
+
+.exam-table tbody tr:hover {
+    background: #F7F7F7;
+}
+
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.badge.active {
+    background: var(--color-status-active-bg);
+    color: var(--color-status-active-text);
+}
+
+.badge.inactive {
+    background: var(--color-status-inactive-bg);
+    color: var(--color-status-inactive-text);
+}
+
+.badge.leave {
+    background: var(--color-status-leave-bg);
+    color: var(--color-status-leave-text);
+}
+
+
+
+.btn-export,
+.btn-generate {
+    height: 38px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-secondary-dark);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-export:hover,
+.btn-generate:hover {
+    opacity: .9;
+}
+
+.exam-table{
+    width: 100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.exam-table th,
+.exam-table td{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    vertical-align:middle;
+}
+
+.exam-table th:nth-child(1),
+.exam-table td:nth-child(1){width:20%;}
+
+.exam-table th:nth-child(2),
+.exam-table td:nth-child(2){width:12%;}
+
+.exam-table th:nth-child(3),
+.exam-table td:nth-child(3){width:15%;}
+
+.exam-table th:nth-child(4),
+.exam-table td:nth-child(4){width:16%;}
+
+.exam-table th:nth-child(5),
+.exam-table td:nth-child(5){width:12%;}
+
+.exam-table th:nth-child(6),
+.exam-table td:nth-child(6){
+    width:12%;
+    text-align:center;
+}
+
+.exam-table th:nth-child(7),
+.exam-table td:nth-child(7){
+    width:13%;
+    text-align:center;
+}
+
+.edit-btn {
+    background: white;
+    color: var(--color-secondary-dark);
+    border: 1px solid var(--color-secondary-dark);
+    border-radius: 6px;
+    padding: 6px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.edit-btn:hover {
+    background: var(--color-secondary-dark);
+    color: white;
+}

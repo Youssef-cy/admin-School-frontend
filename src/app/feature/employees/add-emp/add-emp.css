@@ -1,0 +1,360 @@
+/* =========================
+   Modal
+========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.add-employee-modal {
+    width: 100%;
+    max-width: 1100px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+/* =========================
+   Header
+========================= */
+
+.modal-header {
+    padding: 24px 30px;
+    background: #F8F6F6;
+    border-left: 6px solid #8B1E1E;
+    border-bottom: 1px solid #ECECEC;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: #2B2020;
+}
+
+.modal-header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #8A7C7C;
+}
+
+/* =========================
+   Body
+========================= */
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-body h3 {
+    margin: 28px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ECECEC;
+    color: #8B1E1E;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* =========================
+   Grid
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* =========================
+   Inputs
+========================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+
+    border: 1px solid #DDD;
+    border-radius: 8px;
+
+    background: #fff;
+
+    font-size: 14px;
+
+    transition: .25s;
+
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    height: 120px;
+    padding: 14px 15px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    outline: none;
+
+    border-color: #0F2747;
+
+    box-shadow: 0 0 0 3px rgba(15,39,71,.12);
+
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B9B0B0;
+}
+
+/* =========================
+   Checkbox
+========================= */
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: #0F2747;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 30px;
+
+    border-top: 1px solid #ECECEC;
+
+    background: #FAFAFA;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 130px;
+    height: 46px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.save:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   Error
+========================= */
+
+.error-msg {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.invalid {
+    border-color: #dc3545 !important;
+}
+
+.invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220,53,69,.15);
+}
+
+/* =========================
+   Scrollbar
+========================= */
+
+.add-employee-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.add-employee-modal::-webkit-scrollbar-thumb {
+    background: #C8C8C8;
+    border-radius: 20px;
+}
+
+.add-employee-modal::-webkit-scrollbar-track {
+    background: #F3F3F3;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-header h2 {
+        font-size: 24px;
+    }
+
+    .modal-body,
+    .modal-header,
+    .modal-footer {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .add-employee-modal {
+        width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .modal-header h2 {
+        font-size: 22px;
+    }
+
+}
+
+/* ==========================================================================
+   Grade Chips Selection (Premium UI/UX)
+   ========================================================================== */
+
+.grade-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.grade-chip {
+    position: relative;
+    cursor: pointer;
+    background: #FAFAFA;
+    border: 2px solid #EAEAEA;
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.grade-chip:hover {
+    border-color: #8B1E1E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 30, 30, 0.08);
+}
+
+.grade-chip.selected {
+    background: rgba(139, 30, 30, 0.04);
+    border-color: #8B1E1E;
+    box-shadow: 0 4px 15px rgba(139, 30, 30, 0.12);
+}
+
+.hidden-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.chip-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-indicator {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #D1D5DB;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.grade-chip:hover .checkbox-indicator {
+    border-color: #8B1E1E;
+}
+
+.grade-chip.selected .checkbox-indicator {
+    border-color: #8B1E1E;
+    background: #8B1E1E;
+}
+
+.grade-chip.selected .checkbox-indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.chip-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4B5563;
+    transition: color 0.2s;
+}
+
+.grade-chip.selected .chip-label {
+    color: #8B1E1E;
+}

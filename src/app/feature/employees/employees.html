@@ -1,0 +1,36 @@
+<div class="employees-page">
+  <!-- Top Banner -->
+  <app-top-banner [activeTab]="activeTab()" (tabChange)="setTab($event)"></app-top-banner>
+
+  <!-- Overview Stats -->
+  <div class="cards">
+    <app-over-view></app-over-view>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-container">
+    <div class="tab-header">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'teachers'"
+        (click)="setTab('teachers')"
+      >
+        <i class="hgi hgi-stroke hgi-teacher"></i>
+        Teachers
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'workers'"
+        (click)="setTab('workers')"
+      >
+        <i class="hgi hgi-stroke hgi-user-account"></i>
+        Student Affairs
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table">
+    <app-teachet-table [mode]="activeTab()"></app-teachet-table>
+  </div>
+</div>

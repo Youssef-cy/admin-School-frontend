@@ -1,0 +1,107 @@
+<div class="main-layout">
+
+  <app-top-navbar></app-top-navbar>
+
+  <div class="page-content">
+    <div class="filter-container">
+      <div class="checkbox-wrapper">
+        <span class="custom-checkbox"></span>
+      </div>
+      <div class="select-wrapper">
+   <select class="grade-select"
+        (change)="updateGrade($any($event.target).value)">
+  <option value="ALL">ALL GRADES</option>
+
+  @for (grade of grades(); track grade) {
+    <option [value]="grade">
+      {{ grade }}
+    </option>
+  }
+</select>
+      </div>
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search files..." class="search-input"  (input)="updateSearch($any($event.target).value)"
+>
+      </div>
+    </div>
+    <div class="table-container">
+      <table class="students-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Grade</th>
+            <th>Attendance</th>
+            <th>Class</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+@for (student of paginatedStudents; track student.studentId) {    <tr>
+      <td><strong>{{ student.studentId }}</strong></td>
+
+      <td>
+        <div class="name-cell">
+          <app-user-avatar [name]="student.firstName"></app-user-avatar>
+          <span class="user-name">{{ student.firstName }}</span>
+        </div>
+      </td>
+
+      <td>{{ student.gradeName }}</td>
+
+      <td>
+        <div class="attendance-container">
+          <span>
+            {{ parseInt(student.absencePercentage) }}%
+          </span>
+
+ <div class="progress-bar">
+  <div class="progress"
+       [style.width.%]="parseInt(student.absencePercentage)"
+       [ngClass]="{
+         'green-bar': student.absencePercentage,
+       }">
+  </div>
+ </div>
+        </div>
+      </td>
+
+      <td>{{ student.className }}</td>
+
+      <td>
+        <button class="view-btn" (click)="openProfile(student.studentId)" ><i class="hgi hgi-stroke hgi-eye"></i> View</button>
+      </td>
+    </tr>
+  }
+</tbody>
+      </table>
+
+      <!-- Pagination -->
+      @if (filteredStudents.length > 0) {
+        <div class="pagination-container">
+          <div class="pagination-info">
+            {{ pageRangeText }}
+          </div>
+          <div class="pagination-buttons">
+            <button class="pag-btn" [disabled]="currentPage() === 1" (click)="currentPage.set(currentPage() - 1)">
+              &lt; Previous
+            </button>
+            
+            @for (page of pageNumbers; track page) {
+              <button class="pag-btn page-num" 
+                      [class.active]="currentPage() === page"
+                      (click)="currentPage.set(page)">
+                {{ page }}
+              </button>
+            }
+            
+            <button class="pag-btn" [disabled]="currentPage() === totalPages" (click)="currentPage.set(currentPage() + 1)">
+              Next &gt;
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

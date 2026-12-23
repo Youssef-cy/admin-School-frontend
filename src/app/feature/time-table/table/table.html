@@ -1,0 +1,125 @@
+<div class="page">
+  <!-- Teachers Panel -->
+  <div class="panel teachers-panel">
+    <div class="panel-header">
+      <span class="panel-icon"><i class="hgi hgi-stroke hgi-rounded hgi-teaching"></i></span>
+      <div>
+        <div class="panel-title">Teachers</div>
+        <div class="panel-subtitle">Drag to assign sessions</div>
+      </div>
+    </div>
+
+    <div
+      class="teacher-list"
+      id="teacher-list"
+      cdkDropList
+      [cdkDropListData]="teachers"
+      [cdkDropListConnectedTo]="allSlotIds()"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (teacher of teachers; track teacher.name) {
+        <div class="teacher-card {{ teacher.colorClass }}" cdkDrag>
+          <div class="teacher-avatar">{{ getAvatarInitial(teacher.name) }}</div>
+          <div class="teacher-info">
+            <div class="teacher-name">{{ teacher.name }}</div>
+            <div class="teacher-subject">{{ teacher.subject }}</div>
+          </div>
+          <span class="drag-handle">⠿</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Timetable Grid -->
+  <div class="panel grid-panel">
+    <div class="panel-header">
+      <span class="panel-icon"><i class="hgi hgi-stroke hgi-rounded hgi-calendar-02"></i></span>
+      <div>
+        <div class="panel-title">Weekly Schedule</div>
+        <div class="panel-subtitle">Sessions timetable</div>
+      </div>
+    </div>
+
+    <div class="grid-wrapper">
+      @if (loading) {
+        <div class="table-loading">
+          <div class="loading-header">
+            @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track $index) {
+              <div class="loading-head"></div>
+            }
+          </div>
+
+          @for (row of [1, 2, 3, 4, 5]; track $index) {
+            <div class="loading-row">
+              @for (col of [1, 2, 3, 4, 5, 6, 7, 8]; track $index) {
+                <div class="loading-cell"></div>
+              }
+            </div>
+          }
+
+          <div class="loading-message">
+            <div class="spinner"></div>
+            <span>Loading Weekly Schedule...</span>
+          </div>
+        </div>
+      } @else {
+        <!-- Header Row -->
+        <div class="grid-row header-row">
+          <div class="grid-cell day-header">Day</div>
+
+          @for (col of columns; track $index) {
+            @if (col.type === 'break') {
+              <div class="grid-cell break-header">{{ col.label }}</div>
+            } @else {
+              <div class="grid-cell period-header">{{ col.label }}</div>
+            }
+          }
+        </div>
+
+        <!-- Day Rows -->
+        @for (day of days; track day; let dayIdx = $index) {
+          <div class="grid-row data-row">
+            <div class="grid-cell day-cell">
+              {{ day }}
+            </div>
+
+            @for (col of columns; track $index) {
+              @if (col.type === 'break') {
+                <div class="grid-cell break-cell">break</div>
+              } @else {
+                <div
+                  class="grid-cell slot-cell"
+                  [id]="getListId(dayIdx, col.periodIdx)"
+                  cdkDropList
+                  [cdkDropListData]="timetableData[dayIdx][col.periodIdx]"
+                  [cdkDropListConnectedTo]="allSlotIds()"
+                  (cdkDropListDropped)="drop($event)"
+                >
+                  @for (session of timetableData[dayIdx][col.periodIdx]; track $index) {
+                    <div class="session-card {{ session.colorClass }}" cdkDrag>
+                      <div class="delete-icon" (mousedown)="$event.stopPropagation()" (click)="deleteSingleSession(session, dayIdx, col.periodIdx, $index)">&#10005;</div>
+                      <div class="session-subject">
+                        {{ session.courseName }}
+                      </div>
+
+                      <div class="session-teacher">
+                        {{ session.teacherName }}
+                      </div>
+                    </div>
+                  } @empty {
+                    <span class="empty-indicator">+</span>
+                  }
+                </div>
+              }
+            }
+          </div>
+        }
+
+        <div class="actions-row">
+          <div class="clear-all-btn" (click)="clearAll()"><i class="hgi hgi-stroke hgi-rounded hgi-delete-02"></i> Delete All Sessions</div>
+          <div class="save" (click)="save()"><i class="hgi hgi-stroke hgi-rounded hgi-floppy-disk"></i> Save Sessions</div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

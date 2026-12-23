@@ -1,0 +1,152 @@
+<div class="class-modal-card">
+  <!-- MODAL HEADER -->
+  <div class="modal-header">
+    <div class="header-left">
+      <div class="header-icon-box">
+        <i class="hgi hgi-stroke hgi-rounded hgi-document-text"></i>
+      </div>
+      <div class="header-text">
+        <h2 class="modal-title">Add New Report</h2>
+        <p class="modal-subtitle">Enter details to create and publish a new system report.</p>
+      </div>
+    </div>
+    <button type="button" class="close-btn" (click)="onCancel()" aria-label="Close modal">
+      <i class="hgi hgi-stroke hgi-rounded hgi-cancel-01"></i>
+    </button>
+  </div>
+
+  <!-- MODAL FORM -->
+  <form [formGroup]="reportForm" (ngSubmit)="onSubmit()" class="modal-form">
+    <div class="modal-body">
+
+      <!-- Row 1: Created By & Role -->
+      <div class="form-row">
+        <!-- Created By -->
+        <div class="form-field">
+          <label for="firstName" class="field-label">
+            Created By
+          </label>
+          <div class="input-wrapper">
+            <i class="hgi hgi-stroke hgi-rounded hgi-user-02 input-icon"></i>
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              class="form-control readonly-input"
+              readonly
+            />
+          </div>
+        </div>
+
+        <!-- Role -->
+        <div class="form-field">
+          <label for="role" class="field-label">
+            Role
+          </label>
+          <div class="input-wrapper">
+            <i class="hgi hgi-stroke hgi-rounded hgi-shield-user input-icon"></i>
+            <input
+              id="role"
+              type="text"
+              formControlName="role"
+              class="form-control readonly-input"
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Report Type & Creation Date -->
+      <div class="form-row">
+        <!-- Report Type -->
+        <div class="form-field">
+          <label for="type" class="field-label">
+            Report Type <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <i class="hgi hgi-stroke hgi-rounded hgi-file-02 input-icon"></i>
+            <input
+              id="type"
+              type="text"
+              formControlName="type"
+              placeholder="e.g. Attendance Summary"
+              class="form-control"
+              [class.input-error]="f['type'].invalid && f['type'].touched"
+            />
+          </div>
+          <div class="error-msg" *ngIf="f['type'].invalid && f['type'].touched">
+            <i class="hgi hgi-stroke hgi-rounded hgi-alert-circle"></i>
+            <span>Report type is required.</span>
+          </div>
+        </div>
+
+        <!-- Creation Date -->
+        <div class="form-field">
+          <label for="creationDate" class="field-label">
+            Creation Date
+          </label>
+          <div class="input-wrapper">
+            <i class="hgi hgi-stroke hgi-rounded hgi-calendar-03 input-icon"></i>
+            <input
+              id="creationDate"
+              type="date"
+              formControlName="creationDate"
+              class="form-control readonly-input"
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Link -->
+      <div class="form-field">
+        <label for="fileLink" class="field-label">
+          Download Link
+        </label>
+        <div class="input-wrapper">
+          <i class="hgi hgi-stroke hgi-rounded hgi-link-02 input-icon"></i>
+          <input
+            id="fileLink"
+            type="text"
+            formControlName="fileLink"
+            placeholder="e.g. https://example.com/reports/document.pdf"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-field">
+        <label for="content" class="field-label">
+          Description <span class="required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <i class="hgi hgi-stroke hgi-rounded hgi-align-left input-icon"></i>
+          <textarea
+            id="content"
+            rows="3"
+            formControlName="content"
+            placeholder="Enter report details and summary..."
+            class="form-control textarea-control"
+            [class.input-error]="f['content'].invalid && f['content'].touched"
+          ></textarea>
+        </div>
+        <div class="error-msg" *ngIf="f['content'].invalid && f['content'].touched">
+          <i class="hgi hgi-stroke hgi-rounded hgi-alert-circle"></i>
+          <span>Description is required.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL FOOTER -->
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        <i class="hgi hgi-stroke hgi-rounded hgi-cancel-01"></i> Cancel
+      </button>
+      <button type="submit" class="btn-save">
+        <i class="hgi hgi-stroke hgi-rounded hgi-add-01"></i> Save Report
+      </button>
+    </div>
+  </form>
+</div>

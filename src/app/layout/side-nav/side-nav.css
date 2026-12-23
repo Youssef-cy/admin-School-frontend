@@ -1,0 +1,156 @@
+*{
+    margin:0;
+    padding:0;
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 115vh;
+  width: 233px;
+  background: var(--primry);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.sidebar {
+  width: 100%;
+  flex: 1;
+  background: var(--primry);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 20px 18px;
+  color: var(--white);
+  align-items: center;
+  min-height: 0;
+}
+
+/* Logo */
+
+.logo {
+    left: 13px;
+    right: 0%;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  background: var(--white);
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 50px;
+  display: flex;
+  width: 206.61px;
+  height: 58.64px;
+  margin-bottom: 20px;
+}
+
+.logo img {
+    margin-right: 50px;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Menu */
+
+.menu {
+  width: 100%;
+  flex: 1;
+  padding-right: 4px;
+  min-height: 0;
+}
+
+.menu::-webkit-scrollbar {
+  width: 4px;
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.menu-group {
+  margin-bottom: 10px;
+}
+
+.menu-group h4{
+    color:#b78f8f;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-bottom:6px;
+    font-weight:600;
+    line-height: 1.5;
+}
+
+.menu-item {
+  text-decoration: none;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 14px;
+  margin-bottom: 5px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    transition:.25s;
+    width: 180px;
+}
+
+.menu-item:hover{
+    background:var(--border);
+}
+
+.menu-item.selected{
+    background:var(--border);
+    font-weight:600;
+}
+
+.menu-item i {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.menu-item:hover i {
+  transform: scale(1.1);
+}
+
+
+/* Profile */
+
+.profile {
+  width: 100%;
+  background-color: var(--primry);
+  padding: 5px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#74a6de;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+}
+
+.name{
+    color: var(--white);
+    font-size:14px;
+    font-weight:600;
+}
+
+.role{
+    color:#d8bcbc;
+    font-size:12px;
+}

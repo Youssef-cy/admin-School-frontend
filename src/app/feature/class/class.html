@@ -1,0 +1,70 @@
+<div class="page">
+  <main class="body">
+    <header class="head">
+      <h2>Classes Management</h2>
+      <button class="Notification-btn"></button>
+    </header>
+
+    <div class="bar">
+      <div class="box">
+        <select class="select" [ngModel]="selectedGradeId()" (ngModelChange)="onGradeChange($event)" [disabled]="loading()">
+          @for (g of filteredUniqueGrades(); track g.id) {
+            <option [value]="g.id">{{ g.grade }}</option>
+          }
+        </select>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <button class="btn" (click)="openDilog()" [disabled]="loading()">
+          <i class="hgi hgi-stroke hgi-add-01"></i> Add Class
+        </button>
+        <button
+          class="btn btn-danger"
+          (click)="clearAllClasses()"
+          [disabled]="loading() || classes().length === 0"
+        >
+          <i class="hgi hgi-stroke hgi-delete-02"></i> Clear All Classes
+        </button>
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="grid">
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track $index) {
+          <div class="card skeleton-card"></div>
+        }
+      </div>
+    } @else if (classes().length === 0) {
+      <div class="empty-state">
+        <i class="hgi hgi-stroke hgi-search-01" style="font-size: 48px; color: var(--color-text-muted);"></i>
+        <p>No classes found for this grade.</p>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (classObj of classes(); track classObj.id) {
+          <div class="card">
+            <div class="row">
+              <div>
+                <h3>{{ classObj.className }}</h3>
+                <p>{{ classObj.grade }} ({{classObj.term}})</p>
+              </div>
+              <span class="tag">Capacity: {{ classObj.capacity }} Students</span>
+            </div>
+            <div class="btns">
+              <button class="action" (click)="openDilog(classObj)">
+                <i class="hgi hgi-stroke hgi-edit-02"></i> Edit
+              </button>
+              <button class="action action-delete" (click)="deleteClass(classObj.id)">
+                <i class="hgi hgi-stroke hgi-delete-02"></i> Delete
+              </button>
+              <button class="action action-secondary">
+                <i class="hgi hgi-stroke hgi-eye"></i> View Students
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>
+
+

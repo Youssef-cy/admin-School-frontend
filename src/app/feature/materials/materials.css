@@ -1,0 +1,207 @@
+:host{
+  flex: 1;
+  height: 110vh;
+  overflow-y: auto;
+  background-color: var(--bg);
+}
+.materials-page {
+    padding: 5px;
+    background: var(--color-bg-main);
+    width: 100%;
+    min-height: 1000px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+
+.grade-card {
+    margin: 10px 20px 24px 20px ;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+
+.grade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-table-header);
+    padding: 10px 18px;
+    border-left: 5px solid var(--color-primary-dark);
+}
+
+.grade-header h3 {
+    margin: 0;
+    font-size: 14px;
+    color: var( --color-text-main);
+    font-weight: 700;
+}
+
+
+
+
+.materials-table tbody tr:nth-child(even) {
+    background: #FCF8F8;
+}
+
+.materials-table {
+  
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.materials-table thead {
+    background: #FBFBFB;
+}
+
+.materials-table th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+
+
+
+.materials-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--color-text-main);
+    border-top: 1px solid #F0F0F0;
+}
+
+.materials-table tbody tr:hover {
+    background: #FCFCFC;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.question {
+    background: var(--color-info-banner-bg);
+    color: var(--color-info-banner-text);
+}
+
+.study {
+    background: var(--color-status-active-bg);
+    color: var(--color-status-active-text);
+}
+
+.reference {
+    background: var(--color-status-leave-bg);
+    color: var(--color-status-leave-text);
+}
+
+
+
+/* Search Container */
+.search-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px 0;
+    margin-right: 20px;
+}
+
+/* Search Box */
+.search-box {
+    align-items: center;
+    gap: 10px;
+    width: 320px;
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: all 0.2s ease;
+}
+
+.search-box:hover,
+.search-box:focus-within {
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.search-box i {
+    color: #888;
+    font-size: 18px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+/* No Data Row */
+.no-data {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* لو مفيش أي Materials */
+.grade-card .no-data {
+    background: #fafafa;
+    border: 1px dashed #d8d8d8;
+    border-radius: 10px;
+    margin: 20px;
+}
+
+.material-cell {
+  vertical-align: middle;
+}
+
+.material-text {
+  font-weight: 500;
+  color: var(--color-primary-dark);
+}
+
+.not-found-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.not-found-text {
+  color: #ff4d4f;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #fff1f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #ffa39e;
+}
+
+.update-btn {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.update-btn:hover {
+  background-color: #3b36a1;
+  transform: translateY(-1px);
+}
